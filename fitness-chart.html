@@ -12,55 +12,124 @@
 
 <style>
 
-*{ box-sizing:border-box; }
 
-body{ font-family:Arial,sans-serif; max-width:800px; margin:auto; padding:12px; background:#f4f4f4; }
-
-h1{ text-align:center; margin-bottom:20px; }
-
-.control-card{ background:white; margin-top:15px; padding:15px; border-radius:8px; border:1px solid #ccc; }
-
-label{ display:block; font-weight:bold; margin-bottom:6px; }
-
-select{ width:100%; padding:8px 10px; font-size:16px; border:1px solid #aaa; border-radius:5px; background:white; }
-
-.status{ margin-top:12px; padding:10px; border-radius:5px; color:#555; background:#f8f8f8; font-size:14px; }
-
-.status.success{ color:#176b2c; background:#e9f7ed; }
-
-.status.error{ color:#a00000; background:#ffe8e8; }
-
-.chart-container{ position:relative; height:400px; width:100%; margin-top:25px; background:white; padding:15px; border-radius:8px; border:1px solid #ccc; }
-
-.info-card{ background:white; margin-top:15px; padding:15px; border-radius:8px; border:1px solid #ccc; font-size:14px; color:#555; }
-
-.average-card{
-    margin-top:15px;
-    padding:15px;
-    background:#eef6fc;
-    border:1px solid #b8d8ee;
-    border-radius:8px;
-    text-align:center;
+* {
+    box-sizing: border-box;
 }
 
-.average-title{
-    font-size:14px;
-    font-weight:bold;
-    color:#444;
+body {
+    font-family: Arial, sans-serif;
+    max-width: 800px;
+    margin: auto;
+    padding: 12px;
+    background: #121212;
+    color: #eeeeee;
 }
 
-.average-value{
-    font-size:30px;
-    font-weight:bold;
-    color:#176b2c;
-    margin-top:8px;
+h1 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #ffffff;
 }
 
-.average-count{
-    font-size:12px;
-    color:#666;
-    margin-top:5px;
+.control-card {
+    background: #1e1e1e;
+    margin-top: 15px;
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #383838;
 }
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 6px;
+    color: #eeeeee;
+}
+
+select {
+    width: 100%;
+    padding: 8px 10px;
+    font-size: 16px;
+    border: 1px solid #555;
+    border-radius: 5px;
+    background: #2b2b2b;
+    color: #ffffff;
+}
+
+select option {
+    background: #2b2b2b;
+    color: #ffffff;
+}
+
+.status {
+    margin-top: 12px;
+    padding: 10px;
+    border-radius: 5px;
+    color: #cccccc;
+    background: #292929;
+    font-size: 14px;
+}
+
+.status.success {
+    color: #81d99a;
+    background: #183321;
+}
+
+.status.error {
+    color: #ff9999;
+    background: #391b1b;
+}
+
+.chart-container {
+    position: relative;
+    height: 400px;
+    width: 100%;
+    margin-top: 25px;
+    background: #1e1e1e;
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #383838;
+}
+
+.info-card {
+    background: #1e1e1e;
+    margin-top: 15px;
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #383838;
+    font-size: 14px;
+    color: #bbbbbb;
+}
+
+.average-card {
+    margin-top: 15px;
+    padding: 15px;
+    background: #202c38;
+    border: 1px solid #354d63;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.average-title {
+    font-size: 14px;
+    font-weight: bold;
+    color: #dddddd;
+}
+
+.average-value {
+    font-size: 30px;
+    font-weight: bold;
+    color: #81d99a;
+    margin-top: 8px;
+}
+
+.average-count {
+    font-size: 12px;
+    color: #aaaaaa;
+    margin-top: 5px;
+}
+
     
 </style>
 
@@ -899,6 +968,7 @@ function renderChart(field){
 
                 options:{
 
+					color: "#eeeeee",
                     targetField:field,
                     responsive:true,
 
@@ -914,50 +984,69 @@ function renderChart(field){
 
                     plugins:{
 
-                        legend:{
+						legend:{
 
-                            display:true
+							display:true,
 
-                        }
+							labels:{
+								color:"#eeeeee"
+							}
 
-                    },
+						}
+
+					},
 
                     scales:{
 
-                        y:{
+						y:{
 
-                            /*
-                            Use our calculated range.
-                            */
+							min:yMin,
 
-                            min:yMin,
+							max:yMax,
 
-                            max:yMax,
+							title:{
 
-                            title:{
+								display:true,
 
-                                display:true,
+								text:formatFieldName(field),
 
-                                text:
-                                    formatFieldName(field)
+								color:"#cccccc"
 
-                            }
+							},
 
-                        },
+							ticks:{
+								color:"#bbbbbb"
+							},
 
-                        x:{
+							grid:{
+								color:"rgba(255,255,255,0.10)"
+							}
 
-                            title:{
+						},
 
-                                display:true,
+						x:{
 
-                                text:"Date"
+							title:{
 
-                            }
+								display:true,
 
-                        }
+								text:"Date",
 
-                    }
+								color:"#cccccc"
+
+							},
+
+							ticks:{
+								color:"#bbbbbb"
+							},
+
+							grid:{
+								color:"rgba(255,255,255,0.06)"
+							}
+
+						}
+
+					}
 
                 },
 
