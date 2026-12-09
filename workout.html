@@ -9,269 +9,250 @@
 
 <title>Workout Tracker</title>
 
+
 <style>
 
-*{
-    box-sizing:border-box;
+* {
+    box-sizing: border-box;
 }
 
-body{
-    font-family:Arial, sans-serif;
-    max-width:600px;
-    margin:auto;
-    padding:12px;
-    background:#f4f4f4;
+body {
+    font-family: Arial, sans-serif;
+    max-width: 600px;
+    margin: auto;
+    padding: 12px;
+    background: #121212;
+    color: #eeeeee;
 }
 
-h1{
-    text-align:center;
-    margin-bottom:20px;
+h1 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #ffffff;
 }
 
-.schedule-link{
-    text-align:center;
-    margin-top:-12px;
-    margin-bottom:20px;
+.schedule-link {
+    text-align: center;
+    margin-top: -12px;
+    margin-bottom: 20px;
 }
 
-.schedule-link a{
-    color:#0066cc;
-    text-decoration:none;
-    font-size:16px;
+.schedule-link a {
+    color: #64b5f6;
+    text-decoration: none;
+    font-size: 16px;
 }
 
-.schedule-link a:hover{
-    text-decoration:underline;
-}
-    
-label{
-    display:block;
-    font-weight:bold;
-    margin-top:15px;
-    margin-bottom:5px;
+.schedule-link a:hover {
+    text-decoration: underline;
 }
 
-.set-label{
-    margin-top:4px;
-    margin-bottom:4px;
+label {
+    display: block;
+    font-weight: bold;
+    margin-top: 15px;
+    margin-bottom: 5px;
+    color: #eeeeee;
 }
-    
+
+.set-label {
+    margin-top: 4px;
+    margin-bottom: 4px;
+}
+
 select,
-input{
-    width:100%;
-    padding:6px 10px;
-    font-size:16px;
+input {
+    width: 100%;
+    padding: 6px 10px;
+    font-size: 16px;
+    background: #2b2b2b;
+    color: #ffffff;
+    border: 1px solid #555555;
+    border-radius: 5px;
 }
 
-.form-row{
-    display:flex;
-    gap:12px;
-}
-
-.form-row > div{
-    flex:1;
+select option {
+    background: #2b2b2b;
+    color: #ffffff;
 }
 
 .sets-completed {
-    color: green;
+    color: #81d99a;
     font-weight: bold;
 }
 
-.exercise-card{
-
-    background:white;
-    margin-top:15px;
-    padding:15px;
-    border-radius:8px;
-    border:1px solid #ccc;
-
+.exercise-card {
+    background: #1e1e1e;
+    margin-top: 15px;
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #383838;
 }
 
-.exercise-title{
-
-    font-size:20px;
-    font-weight:bold;
-    margin-bottom:10px;
-
+.exercise-title {
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: #ffffff;
 }
 
-.info-row{
-
-    display:flex;
-    justify-content:space-between;
-    background:#eee;
-    padding:8px;
-    border-radius:5px;
-    margin-bottom:10px;
-
+.info-row {
+    display: flex;
+    justify-content: space-between;
+    background: #303030;
+    color: #eeeeee;
+    padding: 8px;
+    border-radius: 5px;
+    margin-bottom: 10px;
 }
 
-.set-row{
-
-    display:flex;
-    gap:10px;
-    margin-top:8px;
-
+.set-row {
+    display: flex;
+    gap: 10px;
+    margin-top: 8px;
 }
 
-.set-row div{
-
-    flex:1;
-    text-align:center;
-
+.set-row div {
+    flex: 1;
+    text-align: center;
 }
 
-.set-row input{
-
-    text-align:center;
-
+.set-row input {
+    text-align: center;
 }
 
-button{
-
-    padding:8px 14px;
-    border:none;
-    border-radius:6px;
-    font-size:16px;
-    cursor:pointer;
-
+button {
+    padding: 8px 14px;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
 }
 
-.rest-btn{
-    width:100%;
-    background:#2196F3;
-    color:white;
-}
-    
-.save-btn{
-
-    width:100%;
-    margin-top:15px;
-    background:#4CAF50;
-    color:white;
-
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
 }
 
-.button-row{
-
-    display:flex;
-    gap:10px;
-    margin-top:15px;
-
+.rest-btn {
+    width: 100%;
+    background: #2196F3;
+    color: white;
 }
 
-.reset-btn{
-
-    flex:1;
-    background:#757575;
-    color:white;
-
+.save-btn {
+    width: 100%;
+    margin-top: 15px;
+    background: #4CAF50;
+    color: white;
 }
 
-.save-btn{
-
-    flex:1;
-    margin-top:0;
-    background:#4CAF50;
-    color:white;
-
-}
-    
-.github-btn{
-
-    width:100%;
-    margin-top:20px;
-    background:#FF9800;
-    color:white;
-
+.button-row {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
 }
 
-.remember-token-label{
-
-    display:flex;
-    align-items:center;
-    gap:8px;
-    font-weight:normal;
-    margin-top:8px;
-    margin-bottom:0;
-
+.reset-btn {
+    flex: 1;
+    background: #757575;
+    color: white;
 }
 
-.remember-token-label input{
-
-    width:auto;
-    margin:0;
-
-}
-    
-.completed{
-
-    margin-top:20px;
-    background:white;
-    padding:12px;
-    border-radius:8px;
-
+.save-btn {
+    flex: 1;
+    margin-top: 0;
+    background: #4CAF50;
+    color: white;
 }
 
-.completed-item{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    padding:8px;
-    border-bottom:1px solid #ddd;
+.github-btn {
+    width: 100%;
+    margin-top: 20px;
+    background: #FF9800;
+    color: white;
 }
 
-.completed-item span{
-    flex:1;
-    overflow:hidden;
-    text-overflow:ellipsis;
-}    
-    
-.delete-btn{
-    background:none;
-    border:none;
-    color:#d32f2f;
-    font-size:18px;
-    font-weight:bold;
-    cursor:pointer;
-    padding:6px 10px;
-    line-height:1;
+.remember-token-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: normal;
+    margin-top: 8px;
+    margin-bottom: 0;
 }
 
-.delete-btn:hover{
-    color:#b71c1c;
+.remember-token-label input {
+    width: auto;
+    margin: 0;
+    accent-color: #4CAF50;
 }
 
-.heading{
-
-    font-weight:bold;
-    background:#333;
-    color:white;
-    padding:8px;
-    text-align:center;
-
+.completed {
+    margin-top: 20px;
+    background: #1e1e1e;
+    color: #eeeeee;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #383838;
 }
 
-input::placeholder{
-
-    color:#999;
-    opacity:1;
-
+.completed-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px;
+    border-bottom: 1px solid #383838;
 }
 
-.step-warning{
-    display:none;
-    color:#d32f2f;
-    font-weight:bold;
-    margin-top:6px;
+.completed-item span {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
-    
-.warning-rest{
-    color:#d32f2f;
-    font-weight:bold;
-}    
-    
+
+.delete-btn {
+    background: none;
+    border: none;
+    color: #ff6b6b;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    padding: 6px 10px;
+    line-height: 1;
+}
+
+.delete-btn:hover {
+    color: #ff9999;
+}
+
+.heading {
+    font-weight: bold;
+    background: #303030;
+    color: #ffffff;
+    padding: 8px;
+    text-align: center;
+}
+
+input::placeholder {
+    color: #999999;
+    opacity: 1;
+}
+
+.step-warning {
+    display: none;
+    color: #ff7777;
+    font-weight: bold;
+    margin-top: 6px;
+}
+
+.warning-rest {
+    color: #ff7777;
+    font-weight: bold;
+}
+
 </style>
+
 
 </head>
 
