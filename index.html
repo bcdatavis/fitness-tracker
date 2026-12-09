@@ -370,6 +370,210 @@ th{
 
 }
 
+
+/* =========================================
+   DARK THEME
+========================================= */
+
+:root {
+    color-scheme: dark;
+}
+
+body {
+    background: #121212;
+    color: #e0e0e0;
+}
+
+/* Headings */
+
+h1 {
+    color: #ffffff;
+}
+
+/* Labels */
+
+label {
+    color: #dddddd;
+}
+
+/* Input fields and dropdowns */
+
+input,
+select,
+textarea {
+    background: #292929;
+    color: #ffffff;
+    border: 1px solid #555;
+    border-radius: 5px;
+}
+
+/* Dropdown options */
+
+select option {
+    background: #292929;
+    color: #ffffff;
+}
+
+/* Placeholder text */
+
+input::placeholder,
+textarea::placeholder {
+    color: #888;
+    opacity: 1;
+}
+
+/* Input focus */
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: #2196F3;
+}
+
+/* User menu */
+
+.user-menu {
+    background: #242424;
+    border: 1px solid #555;
+}
+
+/* Note menu */
+
+.note-menu {
+    background: #242424;
+    border: 1px solid #555;
+}
+
+/* Custom food menu */
+
+.custom-food-menu {
+    background: #242424;
+    border: 1px solid #555;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.6);
+}
+
+/* Popup menu labels */
+
+.user-menu label,
+.note-menu label,
+.custom-food-menu label {
+    color: #dddddd;
+}
+
+/* Tables */
+
+table {
+    background: #1e1e1e;
+    color: #e0e0e0;
+}
+
+th,
+td {
+    border: 1px solid #444;
+}
+
+th {
+    color: #ffffff;
+}
+
+/* Table headings */
+
+.heading {
+    background: #333333;
+    color: #ffffff;
+}
+
+/* Summary sections */
+
+.completed,
+.food-summary {
+    background: #1e1e1e;
+    color: #e0e0e0;
+}
+
+/* Food list items */
+
+.food-item,
+.food-summary-item {
+    border-bottom: 1px solid #444;
+    color: #e0e0e0;
+}
+
+/* Food list text */
+
+.food-item span,
+.food-summary-item span {
+    color: #e0e0e0;
+}
+
+/* Delete buttons */
+
+.delete-food-btn,
+.food-delete-btn {
+    color: #ff5252;
+}
+
+.delete-food-btn:hover,
+.food-delete-btn:hover {
+    color: #ff1744;
+}
+
+/* Water buttons */
+
+.water-btn {
+    color: #777;
+}
+
+.water-btn.drunk {
+    color: #2196F3;
+}
+
+/* User and Note buttons */
+
+.user-button,
+.note-button,
+.custom-food-button {
+    background: #333333;
+    color: #ffffff;
+}
+
+/* Disabled buttons */
+
+button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+/* Remember token checkbox */
+
+.remember-token-label {
+    color: #dddddd;
+}
+
+.remember-token-label input {
+    accent-color: #2196F3;
+}
+
+/* Scrollbar */
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #121212;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #444;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #666;
+}
+
     
 </style>
 </head>
