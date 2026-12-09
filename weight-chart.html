@@ -16,95 +16,122 @@
 
 <style>
 
-*{
-    box-sizing:border-box;
+
+* {
+    box-sizing: border-box;
 }
 
-body{
-    font-family:Arial, sans-serif;
-    max-width:600px;
-    margin:auto;
-    padding:12px;
-    background:#f4f4f4;
+body {
+    font-family: Arial, sans-serif;
+    max-width: 600px;
+    margin: auto;
+    padding: 12px;
+    background: #121212;
+    color: #eeeeee;
 }
 
-h1{
-    text-align:center;
-    margin-bottom:20px;
-}
-    
-label{
-    display:block;
-    font-weight:bold;
-    margin-top:15px;
-    margin-bottom:5px;
-}
-    
-input{
-    width:100%;
-    padding:6px 10px;
-    font-size:16px;
+h1 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #ffffff;
 }
 
-.exercise-card{
-    background:white;
-    margin-top:15px;
-    padding:15px;
-    border-radius:8px;
-    border:1px solid #ccc;
+label {
+    display: block;
+    font-weight: bold;
+    margin-top: 15px;
+    margin-bottom: 5px;
+    color: #eeeeee;
 }
 
-button{
-    padding:8px 14px;
-    border:none;
-    border-radius:6px;
-    font-size:16px;
-    cursor:pointer;
+input {
+    width: 100%;
+    padding: 8px 10px;
+    font-size: 16px;
+    background: #2b2b2b;
+    color: #ffffff;
+    border: 1px solid #555555;
+    border-radius: 5px;
 }
 
-.save-btn{
-    width:100%;
-    margin-top:15px;
-    background:#4CAF50;
-    color:white;
-}
-    
-.github-btn{
-    width:100%;
-    margin-top:20px;
-    background:#FF9800;
-    color:white;
+input::placeholder {
+    color: #999999;
+    opacity: 1;
 }
 
-.remember-token-label{
-    display:flex;
-    align-items:center;
-    gap:8px;
-    font-weight:normal;
-    margin-top:8px;
-    margin-bottom:0;
+input:focus {
+    outline: none;
+    border-color: #36a2eb;
 }
 
-.remember-token-label input{
-    width:auto;
-    margin:0;
+input[type="checkbox"] {
+    accent-color: #36a2eb;
 }
 
-.chart-container{
+.exercise-card {
+    background: #1e1e1e;
+    margin-top: 15px;
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #383838;
+}
+
+button {
+    padding: 8px 14px;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.save-btn {
+    width: 100%;
+    margin-top: 15px;
+    background: #388e3c;
+    color: white;
+}
+
+.save-btn:hover {
+    background: #43a047;
+}
+
+.github-btn {
+    width: 100%;
+    margin-top: 20px;
+    background: #e68900;
+    color: white;
+}
+
+.github-btn:hover {
+    background: #ff9800;
+}
+
+.remember-token-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: normal;
+    margin-top: 8px;
+    margin-bottom: 0;
+    color: #cccccc;
+}
+
+.remember-token-label input {
+    width: auto;
+    margin: 0;
+}
+
+.chart-container {
     position: relative;
     height: 350px;
     width: 100%;
     margin-top: 25px;
-    background: white;
+    background: #1e1e1e;
     padding: 15px;
     border-radius: 8px;
-    border: 1px solid #ccc;
+    border: 1px solid #383838;
 }
 
-input::placeholder{
-    color:#999;
-    opacity:1;
-}
 
 </style>
 
@@ -304,25 +331,75 @@ function renderChart(){
             }]
         },
         options: {
-            responsive: true,
-            maintainAspectRatio: false,
+
+			color: "#eeeeee",
+
+			responsive: true,
+
+			maintainAspectRatio: false,
+
+			plugins: {
+
+				legend: {
+					labels: {
+						color: "#eeeeee"
+					}
+				}
+
+			},
             scales: {
-                y: {
-                    beginAtZero: false,
-                    suggestedMin: 145,
-                    suggestedMax: 160,
-                    title: {
-                        display: true,
-                        text: 'Weight (lbs)'
-                    }
-                },
-                x: {
-                    title: {
-                        display: true,
-                        text: 'Date Range'
-                    }
-                }
-            }
+
+				y: {
+
+					beginAtZero: false,
+
+					suggestedMin: 145,
+
+					suggestedMax: 160,
+
+					title: {
+
+						display: true,
+
+						text: 'Weight (lbs)',
+
+						color: "#cccccc"
+
+					},
+
+					ticks: {
+						color: "#bbbbbb"
+					},
+
+					grid: {
+						color: "rgba(255,255,255,0.10)"
+					}
+
+				},
+
+				x: {
+
+					title: {
+
+						display: true,
+
+						text: 'Date Range',
+
+						color: "#cccccc"
+
+					},
+
+					ticks: {
+						color: "#bbbbbb"
+					},
+
+					grid: {
+						color: "rgba(255,255,255,0.06)"
+					}
+
+				}
+
+			}
         },
         plugins: [limitLinesPlugin]
     });
