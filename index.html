@@ -1211,59 +1211,62 @@ async function loadFoods(){
 
     try{
 
-        const response =
-            await fetch(FOOD_URL);
+        const response = await fetch(FOOD_URL);
 
-        const csv =
-            await response.text();
+        const csv = await response.text();
 
-        const rows =
-            csv.trim().split("\n");
+        const rows = csv.trim().split(/\r?\n/);
 
-        rows.shift();
+        const headers = rows.shift().split(",").map(
+            h => h.trim().replace(/^"|"$/g,"").toLowerCase()
+        );
 
-        const foodSelect =
-            document.getElementById("foodSelect");
+        const nameIndex = headers.indexOf("name");
+        const proteinIndex = headers.indexOf("protein");
+        const caloriesIndex = headers.indexOf("calories");
+        const fatIndex = headers.indexOf("fat");
+        const sugarIndex = headers.indexOf("sugar");
+        const carbsIndex = headers.indexOf("carbs");
 
-        const placeholder =
-            document.createElement("option");
+        if(nameIndex === -1){
+            throw new Error("Could not find name column in food.csv");
+        }
 
-        placeholder.value = "";
-        placeholder.textContent = "Select one";
-        placeholder.disabled = true;
-        placeholder.selected = true;
-
-        foodSelect.appendChild(placeholder);
+        foods = [];
 
         rows.forEach(row => {
 
             const cols = row.split(",");
 
             const food = {
-                name:cols[0],
-                protein:Number(cols[1]),
-                calories:Number(cols[2]),
-                fat:Number(cols[3]),
-                sugar: Number(cols[4]),
-                carbs:Number(cols[5]) || 0
+
+                name:cols[nameIndex]?.trim(),
+
+                protein:Number(cols[proteinIndex]) || 0,
+
+                calories:Number(cols[caloriesIndex]) || 0,
+
+                fat:Number(cols[fatIndex]) || 0,
+
+                sugar:Number(cols[sugarIndex]) || 0,
+
+                carbs:Number(cols[carbsIndex]) || 0
+
             };
 
-            foods.push(food);
-
-            const option =
-                document.createElement("option");
-
-            option.value = food.name;
-            option.textContent = food.name;
-
-            foodSelect.appendChild(option);
+            if(food.name){
+                foods.push(food);
+            }
 
         });
 
     }
     catch(error){
+
         console.error(error);
-        alert("Unable to load food.csv");
+
+        alert("Unable to load food.csv: " + error.message);
+
     }
 
 }
