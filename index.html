@@ -574,6 +574,51 @@ button:disabled {
     background: #666;
 }
 
+.food-results {
+
+    display:none;
+
+    max-height:220px;
+
+    overflow-y:auto;
+
+    background:#242424;
+
+    border:1px solid #555;
+
+    border-radius:5px;
+
+    margin-top:3px;
+
+}
+
+.food-result-item {
+
+    padding:9px 10px;
+
+    cursor:pointer;
+
+    border-bottom:1px solid #444;
+
+    font-size:14px;
+
+}
+
+.food-result-item:hover {
+
+    background:#444;
+
+}
+
+.food-no-results {
+
+    padding:9px 10px;
+
+    color:#999;
+
+    font-size:14px;
+
+}
     
 </style>
 </head>
@@ -696,8 +741,21 @@ button:disabled {
 
 </div>
 
-<label for="foodSelect">Food</label>
-<select id="foodSelect"></select>
+<label for="foodSearch">Food</label>
+
+<input
+    type="text"
+    id="foodSearch"
+    placeholder="Start typing food name..."
+    autocomplete="off"
+>
+
+<div id="foodResults" class="food-results"></div>
+
+<input
+    type="hidden"
+    id="foodSelect"
+>
 
 <div class="button-row">
     <button class="full-btn" onclick="addFood(1)">
@@ -961,6 +1019,123 @@ let totals = {
 };
 
 
+/*
+====================================================
+FOOD SEARCH
+====================================================
+*/
+
+function searchFoods(){
+
+    const searchInput =
+        document.getElementById("foodSearch");
+
+    const results =
+        document.getElementById("foodResults");
+
+    const foodSelect =
+        document.getElementById("foodSelect");
+
+    const search =
+        searchInput.value.trim().toLowerCase();
+
+    // Clear previous selection
+    foodSelect.value = "";
+
+    results.innerHTML = "";
+
+    if(!search){
+
+        results.style.display = "none";
+
+        return;
+
+    }
+
+    // SUBSTRING SEARCH
+    const matches =
+        foods.filter(food =>
+            food.name.toLowerCase().includes(search)
+        );
+
+    if(matches.length === 0){
+
+        const message =
+            document.createElement("div");
+
+        message.className = "food-no-results";
+
+        message.textContent = "No matching foods found.";
+
+        results.appendChild(message);
+
+        results.style.display = "block";
+
+        return;
+
+    }
+
+    // DISPLAY MATCHING FOODS
+    matches.forEach(food => {
+
+        const item =
+            document.createElement("div");
+
+        item.className = "food-result-item";
+
+        item.textContent = food.name;
+
+        item.onclick = function(){
+
+            selectFood(food.name);
+
+        };
+
+        results.appendChild(item);
+
+    });
+
+    results.style.display = "block";
+
+}
+
+
+function selectFood(foodName){
+
+    document.getElementById("foodSearch").value =
+        foodName;
+
+    document.getElementById("foodSelect").value =
+        foodName;
+
+    document.getElementById("foodResults").style.display =
+        "none";
+
+}
+
+
+// SEARCH AS USER TYPES
+document
+.getElementById("foodSearch")
+.addEventListener("input", searchFoods);
+
+
+// CLOSE RESULTS WHEN CLICKING ELSEWHERE
+document.addEventListener("click", function(event){
+
+    if(
+        !event.target.closest("#foodSearch") &&
+        !event.target.closest("#foodResults")
+    ){
+
+        document.getElementById("foodResults").style.display =
+            "none";
+
+    }
+
+});
+    
+    
 function toggleUserMenu(){
 
     const menu =
@@ -1723,29 +1898,6 @@ async function addCustomMeal(){
 
         foods.push(customFood);
 
-
-        /*
-        ADD FOOD TO NORMAL FOOD DROPDOWN
-        */
-
-        const foodSelect =
-            document.getElementById(
-                "foodSelect"
-            );
-
-        const option =
-            document.createElement("option");
-
-        option.value =
-            customFood.name;
-
-        option.textContent =
-            customFood.name;
-
-        foodSelect.appendChild(option);
-
-
-        /*
         ADD NUTRITION TO TODAY'S TOTALS
         */
 
