@@ -1052,30 +1052,41 @@ function searchFoods(){
 
     }
 
-    // SUBSTRING SEARCH
-    const matches =
-        foods.filter(food =>
-            food.name.toLowerCase().includes(search)
-        );
+    // SEARCH THE NAME COLUMN
+    const matches = foods.filter(food =>
+
+        String(food.name || "")
+            .toLowerCase()
+            .includes(search)
+
+    );
+
+    results.style.display = "block";
 
     if(matches.length === 0){
 
-        const message =
-            document.createElement("div");
-
-        message.className = "food-no-results";
-
-        message.textContent = "No matching foods found.";
-
-        results.appendChild(message);
-
-        results.style.display = "block";
+        results.innerHTML =
+            '<div class="food-no-results">No matching foods found.</div>';
 
         return;
 
     }
 
+    // DISPLAY NUMBER OF MATCHES
+
+    const count =
+        document.createElement("div");
+
+    count.className = "food-no-results";
+
+    count.textContent =
+        matches.length + " matching foods";
+
+    results.appendChild(count);
+
+
     // DISPLAY MATCHING FOODS
+
     matches.forEach(food => {
 
         const item =
@@ -1085,17 +1096,15 @@ function searchFoods(){
 
         item.textContent = food.name;
 
-        item.onclick = function(){
+        item.addEventListener("click", function(){
 
             selectFood(food.name);
 
-        };
+        });
 
         results.appendChild(item);
 
     });
-
-    results.style.display = "block";
 
 }
 
@@ -1900,7 +1909,7 @@ async function addCustomMeal(){
         */
 
         foods.push(customFood);
-
+        /*
         ADD NUTRITION TO TODAY'S TOTALS
         */
 
