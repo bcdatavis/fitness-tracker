@@ -1127,17 +1127,19 @@ function toggleWorkoutTimer(){
     workoutTimer = setInterval(function(){
 
         workoutSeconds++;
-    
+
+        // Reached 30 seconds
+        if(workoutSeconds >= 30){
+
+            playTimerBeep();
+
+            workoutSeconds = 0;
+
+        }
+
         button.textContent =
             "Stop Timer: " + formatWorkoutTime();
-    
-        // Play notification at 30 seconds
-        if(workoutSeconds === 30){
-    
-            playTimerBeep();
-    
-        }
-    
+
     },1000);
 
 }
