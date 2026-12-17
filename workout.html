@@ -134,10 +134,22 @@ button:disabled {
     cursor: not-allowed;
 }
 
-.rest-btn {
-    width: 100%;
-    background: #2196F3;
+.timer-row {
+    display: flex;
+    gap: 10px;
+    margin: 12px 0;
+}
+
+.rest-btn,
+.workout-timer-btn {
+    flex: 1;
+    width: 50%;
+    background: #4CAF50;
     color: white;
+}
+
+.workout-timer-btn {
+    background: #2196F3;
 }
 
 .save-btn {
@@ -342,13 +354,20 @@ Goal Reps/Sets
 
 </div>
 
-<div style="margin:12px 0;">
+<div class="timer-row">
 
     <button
         id="restButton"
         class="rest-btn"
         onclick="startRestTimer()">
         Start 2:00 Rest Interval
+    </button>
+
+    <button
+        id="workoutTimerButton"
+        class="workout-timer-btn"
+        onclick="toggleWorkoutTimer()">
+        Start Timer: 00:00
     </button>
 
 </div>
@@ -1063,7 +1082,136 @@ document.querySelectorAll('input[type="number"][id^="set"]').forEach(input => {
         }
     });
 });
+
+
+/*
+====================================================
+WORKOUT STOPWATCH
+====================================================
+*/
+
+let workoutTimer = null;
+
+let workoutSeconds = 0;
+
+let workoutTimerRunning = false;
+
+
+function toggleWorkoutTimer(){
+
+    const button =
+        document.getElementById("workoutTimerButton");
+
+    // Stop timer if already running
+    if(workoutTimerRunning){
+
+        clearInterval(workoutTimer);
+
+        workoutTimer = null;
+
+        workoutTimerRunning = false;
+
+        button.textContent =
+            "Resume Timer: " + formatWorkoutTime();
+
+        return;
+
+    }
+
+    // Start or resume timer
+    workoutTimerRunning = true;
+
+    button.textContent =
+        "Stop Timer: " + formatWorkoutTime();
+
+    workoutTimer = setInterval(function(){
+
+        workoutSeconds++;
     
+        button.textContent =
+            "Stop Timer: " + formatWorkoutTime();
+    
+        // Play notification at 30 seconds
+        if(workoutSeconds === 30){
+    
+            playTimerBeep();
+    
+        }
+    
+    },1000);
+
+}
+
+
+function formatWorkoutTime(){
+
+    const mins =
+        Math.floor(workoutSeconds / 60);
+
+    const secs =
+        workoutSeconds % 60;
+
+    return String(mins).padStart(2,"0") +
+        ":" +
+        String(secs).padStart(2,"0");
+
+}
+
+function playTimerBeep(){
+
+    try{
+
+        const audioContext =
+            new (window.AudioContext || window.webkitAudioContext)();
+
+        const oscillator =
+            audioContext.createOscillator();
+
+        const gain =
+            audioContext.createGain();
+
+        oscillator.connect(gain);
+
+        gain.connect(audioContext.destination);
+
+        oscillator.frequency.value = 880;
+
+        oscillator.type = "sine";
+
+        gain.gain.value = 0.3;
+
+        oscillator.start();
+
+        oscillator.stop(audioContext.currentTime + 0.3);
+
+    }
+    catch(error){
+
+        console.log("Timer sound unavailable:", error);
+
+    }
+
+}
+
+function resetWorkoutTimer(){
+
+    if(workoutTimer){
+
+        clearInterval(workoutTimer);
+
+        workoutTimer = null;
+
+    }
+
+    workoutSeconds = 0;
+
+    workoutTimerRunning = false;
+
+    document.getElementById("workoutTimerButton").textContent =
+        "Start Timer: 00:00";
+
+}
+
 /*
 ====================================================
 REST TIMER
@@ -1152,6 +1300,8 @@ function resetForm(){
         restCountdown = null;
 
     }
+    // Reset workout stopwatch
+    resetWorkoutTimer();
 
     const restButton =
         document.getElementById("restButton");
