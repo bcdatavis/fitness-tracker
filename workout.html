@@ -1102,27 +1102,20 @@ function toggleWorkoutTimer(){
     const button =
         document.getElementById("workoutTimerButton");
 
-    // Stop timer if already running
+    // If running, stop and reset immediately
     if(workoutTimerRunning){
 
-        clearInterval(workoutTimer);
-
-        workoutTimer = null;
-
-        workoutTimerRunning = false;
-
-        button.textContent =
-            "Resume Timer: " + formatWorkoutTime();
+        resetWorkoutTimer();
 
         return;
 
     }
 
-    // Start or resume timer
+    // Start timer
     workoutTimerRunning = true;
 
     button.textContent =
-        "Stop Timer: " + formatWorkoutTime();
+        "Stop / Reset: " + formatWorkoutTime();
 
     workoutTimer = setInterval(function(){
 
@@ -1131,14 +1124,25 @@ function toggleWorkoutTimer(){
         // Reached 30 seconds
         if(workoutSeconds >= 30){
 
-            playTimerBeep();
+            clearInterval(workoutTimer);
+
+            workoutTimer = null;
 
             workoutSeconds = 0;
+
+            workoutTimerRunning = false;
+
+            playTimerBeep();
+
+            button.textContent =
+                "Start Timer: 00:00";
+
+            return;
 
         }
 
         button.textContent =
-            "Stop Timer: " + formatWorkoutTime();
+            "Stop / Reset: " + formatWorkoutTime();
 
     },1000);
 
@@ -1209,7 +1213,10 @@ function resetWorkoutTimer(){
 
     workoutTimerRunning = false;
 
-    document.getElementById("workoutTimerButton").textContent =
+    const button =
+        document.getElementById("workoutTimerButton");
+
+    button.textContent =
         "Start Timer: 00:00";
 
 }
