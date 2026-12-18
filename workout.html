@@ -263,6 +263,46 @@ input::placeholder {
     font-weight: bold;
 }
 
+.exercise-label-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.exercise-label-row label {
+    margin-top: 15px;
+    margin-bottom: 5px;
+}
+
+.kegel-tracker {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 10px;
+}
+
+.kegel-icon {
+    padding: 0;
+    margin: 0;
+    width: 23px;
+    height: 25px;
+    background: transparent;
+    color: #ce93d8;
+    font-size: 19px;
+    line-height: 1;
+    border: none;
+    cursor: pointer;
+}
+
+.kegel-icon.completed {
+    color: #81d99a;
+}
+
+.kegel-icon:focus-visible {
+    outline: 2px solid #64b5f6;
+    border-radius: 4px;
+}
+    
 </style>
 
 
@@ -308,9 +348,26 @@ Category
 
 
 
-<label for="exercise">
-Exercise
-</label>
+<div class="exercise-label-row">
+
+    <label for="exercise">
+        Exercise
+    </label>
+
+    <div id="kegelTracker" class="kegel-tracker">
+
+        <button type="button" class="kegel-icon" aria-label="Kegel 1">♥</button>
+        <button type="button" class="kegel-icon" aria-label="Kegel 2">♥</button>
+        <button type="button" class="kegel-icon" aria-label="Kegel 3">♥</button>
+        <button type="button" class="kegel-icon" aria-label="Kegel 4">♥</button>
+        <button type="button" class="kegel-icon" aria-label="Kegel 5">♥</button>
+        <button type="button" class="kegel-icon" aria-label="Kegel 6">♥</button>
+        <button type="button" class="kegel-icon" aria-label="Kegel 7">♥</button>
+        <button type="button" class="kegel-icon" aria-label="Kegel 8">♥</button>
+
+    </div>
+
+</div>
 
 <select id="exercise">
 </select>
@@ -2077,7 +2134,71 @@ document
 });
 
 
+/*
+====================================================
+KEGEL TRACKER
+====================================================
+*/
 
+const kegelIcons =
+    document.querySelectorAll(".kegel-icon");
+
+function loadKegelProgress() {
+
+    const saved =
+        JSON.parse(
+            localStorage.getItem("kegelProgress") || "[]"
+        );
+
+    kegelIcons.forEach((icon, index) => {
+
+        const completed = saved[index] === true;
+
+        icon.classList.toggle("completed", completed);
+
+        icon.textContent = completed ? "✓" : "♥";
+
+    });
+
+}
+
+function saveKegelProgress() {
+
+    const progress = [];
+
+    kegelIcons.forEach(icon => {
+
+        progress.push(
+            icon.classList.contains("completed")
+        );
+
+    });
+
+    localStorage.setItem(
+        "kegelProgress",
+        JSON.stringify(progress)
+    );
+
+}
+
+kegelIcons.forEach(icon => {
+
+    icon.addEventListener("click", function() {
+
+        this.classList.toggle("completed");
+
+        this.textContent =
+            this.classList.contains("completed")
+                ? "✓"
+                : "♥";
+
+        saveKegelProgress();
+
+    });
+
+});
+
+loadKegelProgress();
 
 /*
 ====================================================
