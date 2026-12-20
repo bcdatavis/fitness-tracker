@@ -263,20 +263,58 @@ input::placeholder {
     font-weight: bold;
 }
 
-.exercise-label-row {
+
+.exercise-trackers {
     display: flex;
-    align-items: center;
-    gap: 12px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+    margin-top: 12px;
+    margin-bottom: 4px;
 }
 
-.exercise-label-row label {
-    display: block;
+.tracker-row {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.kegel-icon,
+.jaw-icon {
+    padding: 0;
+    margin: 0;
+    width: 23px;
+    height: 25px;
+    background: transparent;
+    font-size: 19px;
+    line-height: 1;
+    border: none;
+    cursor: pointer;
+}
+
+.kegel-icon {
+    color: #ce93d8;
     font-size: 20px;
     font-weight: bold;
-    margin-top: 15px;
-    margin-bottom: 5px;
-    color: #eeeeee;
 }
+
+.jaw-icon {
+    color: #64b5f6;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.kegel-icon.completed,
+.jaw-icon.completed {
+    color: #81d99a;
+}
+
+.kegel-icon:focus-visible,
+.jaw-icon:focus-visible {
+    outline: 2px solid #64b5f6;
+    border-radius: 4px;
+}
+
 
 .kegel-tracker {
     display: flex;
@@ -352,24 +390,47 @@ Category
 
 
 
-<div class="exercise-label-row">
 
-    <label for="exercise">
-        Exercise
-    </label>
+<div class="exercise-trackers">
 
-    <div id="kegelTracker" class="kegel-tracker">
+    <!-- KEGEL TRACKER -->
 
-        <button type="button" class="kegel-icon" aria-label="Kegel 1">♥</button>
-        <button type="button" class="kegel-icon" aria-label="Kegel 2">♥</button>
-        <button type="button" class="kegel-icon" aria-label="Kegel 3">♥</button>
-        <button type="button" class="kegel-icon" aria-label="Kegel 4">♥</button>
-        <button type="button" class="kegel-icon" aria-label="Kegel 5">♥</button>
-        <button type="button" class="kegel-icon" aria-label="Kegel 6">♥</button>
-        <button type="button" class="kegel-icon" aria-label="Kegel 7">♥</button>
-        <button type="button" class="kegel-icon" aria-label="Kegel 8">♥</button>
+    <div id="kegelTracker" class="tracker-row">
+
+        <button type="button" class="kegel-icon" aria-label="Kegel 1">K</button>
+        <button type="button" class="kegel-icon" aria-label="Kegel 2">K</button>
+        <button type="button" class="kegel-icon" aria-label="Kegel 3">K</button>
+        <button type="button" class="kegel-icon" aria-label="Kegel 4">K</button>
+        <button type="button" class="kegel-icon" aria-label="Kegel 5">K</button>
+        <button type="button" class="kegel-icon" aria-label="Kegel 6">K</button>
+        <button type="button" class="kegel-icon" aria-label="Kegel 7">K</button>
+        <button type="button" class="kegel-icon" aria-label="Kegel 8">K</button>
 
     </div>
+
+
+    <!-- JAW STRETCH TRACKER -->
+
+    <div id="jawTracker" class="tracker-row">
+
+        <button type="button" class="jaw-icon" aria-label="Jaw stretch 1">J</button>
+        <button type="button" class="jaw-icon" aria-label="Jaw stretch 2">J</button>
+        <button type="button" class="jaw-icon" aria-label="Jaw stretch 3">J</button>
+        <button type="button" class="jaw-icon" aria-label="Jaw stretch 4">J</button>
+        <button type="button" class="jaw-icon" aria-label="Jaw stretch 5">J</button>
+        <button type="button" class="jaw-icon" aria-label="Jaw stretch 6">J</button>
+        <button type="button" class="jaw-icon" aria-label="Jaw stretch 7">J</button>
+        <button type="button" class="jaw-icon" aria-label="Jaw stretch 8">J</button>
+
+    </div>
+
+</div>
+
+
+<label for="exercise">
+    Exercise
+</label>
+
 
 </div>
 
@@ -2012,6 +2073,7 @@ error.message
 
 
 
+
 /*
 ====================================================
 CLEAR AFTER SAVE
@@ -2030,12 +2092,12 @@ function clearWorkout(){
     // Clear GitHub token unless Remember Token is checked
     if(!document.getElementById("rememberToken").checked){
 
-        document.getElementById("githubToken").value="";
+        document.getElementById("githubToken").value = "";
 
     }
 
 
-    // Reset all Kegel icons to hearts
+    // Reset Kegel tracker to hearts
     kegelIcons.forEach(icon => {
 
         icon.classList.remove("completed");
@@ -2045,18 +2107,26 @@ function clearWorkout(){
     });
 
 
-    // Clear saved Kegel progress
+    // Reset Jaw tracker to mouth icons
+    jawIcons.forEach(icon => {
+
+        icon.classList.remove("completed");
+
+        icon.textContent = "👄";
+
+    });
+
+
+    // Clear saved tracker progress
     localStorage.removeItem("kegelProgress");
+
+    localStorage.removeItem("jawProgress");
 
 
     // Clear saved workout
     localStorage.removeItem("workoutTracker");
 
 }
-
-
-
-
 
 
 /*
@@ -2146,39 +2216,49 @@ document
 });
 
 
+
 /*
 ====================================================
-KEGEL TRACKER
+KEGEL AND JAW STRETCH TRACKERS
 ====================================================
 */
 
+// Get both sets of icons
 const kegelIcons =
     document.querySelectorAll(".kegel-icon");
 
-function loadKegelProgress() {
+const jawIcons =
+    document.querySelectorAll(".jaw-icon");
+
+
+// Load saved progress for either tracker
+function loadTrackerProgress(icons, storageKey, originalIcon) {
 
     const saved =
         JSON.parse(
-            localStorage.getItem("kegelProgress") || "[]"
+            localStorage.getItem(storageKey) || "[]"
         );
 
-    kegelIcons.forEach((icon, index) => {
+    icons.forEach((icon, index) => {
 
         const completed = saved[index] === true;
 
         icon.classList.toggle("completed", completed);
 
-        icon.textContent = completed ? "✓" : "♥";
+        icon.textContent =
+            completed ? "✓" : originalIcon;
 
     });
 
 }
 
-function saveKegelProgress() {
+
+// Save progress for either tracker
+function saveTrackerProgress(icons, storageKey) {
 
     const progress = [];
 
-    kegelIcons.forEach(icon => {
+    icons.forEach(icon => {
 
         progress.push(
             icon.classList.contains("completed")
@@ -2187,12 +2267,14 @@ function saveKegelProgress() {
     });
 
     localStorage.setItem(
-        "kegelProgress",
+        storageKey,
         JSON.stringify(progress)
     );
 
 }
 
+
+// Set up the Kegel tracker
 kegelIcons.forEach(icon => {
 
     icon.addEventListener("click", function() {
@@ -2202,15 +2284,53 @@ kegelIcons.forEach(icon => {
         this.textContent =
             this.classList.contains("completed")
                 ? "✓"
-                : "♥";
+                : "K";
 
-        saveKegelProgress();
+        saveTrackerProgress(
+            kegelIcons,
+            "kegelProgress"
+        );
 
     });
 
 });
 
-loadKegelProgress();
+
+// Set up the Jaw stretch tracker
+jawIcons.forEach(icon => {
+
+    icon.addEventListener("click", function() {
+
+        this.classList.toggle("completed");
+
+        this.textContent =
+            this.classList.contains("completed")
+                ? "✓"
+                : "J";
+
+        saveTrackerProgress(
+            jawIcons,
+            "jawProgress"
+        );
+
+    });
+
+});
+
+
+// Restore saved progress when page loads
+loadTrackerProgress(
+    kegelIcons,
+    "kegelProgress",
+    "K"
+);
+
+loadTrackerProgress(
+    jawIcons,
+    "jawProgress",
+    "J"
+);
+
 
 /*
 ====================================================
