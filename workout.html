@@ -2011,41 +2011,49 @@ error.message
 
 
 
+
 /*
 ====================================================
 CLEAR AFTER SAVE
 ====================================================
 */
 
-
 function clearWorkout(){
 
+    // Clear completed exercises
+    completed = [];
 
-completed = [];
-
-
-updateCompleted();
-
-updateStepWarning();
+    updateCompleted();
+    updateStepWarning();
 
 
-if(!document.getElementById("rememberToken").checked){
+    // Clear GitHub token unless Remember Token is checked
+    if(!document.getElementById("rememberToken").checked){
 
-    document.getElementById("githubToken").value="";
+        document.getElementById("githubToken").value="";
+
+    }
+
+
+    // Reset all Kegel icons to hearts
+    kegelIcons.forEach(icon => {
+
+        icon.classList.remove("completed");
+
+        icon.textContent = "♥";
+
+    });
+
+
+    // Clear saved Kegel progress
+    localStorage.removeItem("kegelProgress");
+
+
+    // Clear saved workout
+    localStorage.removeItem("workoutTracker");
 
 }
 
-
-
-localStorage.removeItem(
-
-"workoutTracker"
-
-);
-
-
-
-}
 
 
 
