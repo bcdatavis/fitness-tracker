@@ -266,91 +266,53 @@ input::placeholder {
 
 .exercise-trackers {
     display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 3px;
+    justify-content: space-between;
+    gap: 12px;
     margin-top: 12px;
-    margin-bottom: 4px;
+    margin-bottom: 12px;
     width: 100%;
 }
 
-.tracker-row {
+.counter-box {
+    flex: 1;
+    min-width: 0;
     display: flex;
+    flex-direction: column;
     align-items: center;
-    justify-content: center;
-    gap: 5px;
+    background: #1e1e1e;
+    border: 1px solid #383838;
+    border-radius: 8px;
+    padding: 8px;
 }
 
-.tracker-row {
-    display: flex;
-    align-items: center;
-    gap: 5px;
-}
-
-.kegel-icon,
-.jaw-icon {
-    padding: 0;
-    margin: 0;
-    width: 23px;
-    height: 25px;
-    background: transparent;
-    font-size: 19px;
-    line-height: 1;
-    border: none;
-    cursor: pointer;
-}
-
-.kegel-icon {
-    color: #ce93d8;
-    font-size: 20px;
+.counter-box label {
+    margin: 0 0 5px 0;
+    font-size: 18px;
     font-weight: bold;
 }
 
-.jaw-icon {
-    color: #64b5f6;
+.counter-box button {
+    width: 100%;
+    padding: 5px;
+    margin: 2px 0;
+    background: #303030;
+    color: #ffffff;
+    font-size: 17px;
+}
+
+.counter-box button:active {
+    background: #4CAF50;
+}
+
+.counter-box input {
+    width: 100%;
+    text-align: center;
     font-size: 20px;
     font-weight: bold;
-}
-
-.kegel-icon.completed,
-.jaw-icon.completed {
     color: #81d99a;
-}
-
-.kegel-icon:focus-visible,
-.jaw-icon:focus-visible {
-    outline: 2px solid #64b5f6;
-    border-radius: 4px;
-}
-
-
-.kegel-tracker {
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    margin-top: 10px;
-}
-
-.kegel-icon {
-    padding: 0;
-    margin: 0;
-    width: 23px;
-    height: 25px;
-    background: transparent;
-    color: #ce93d8;
-    font-size: 19px;
-    line-height: 1;
-    border: none;
-    cursor: pointer;
-}
-
-.kegel-icon.completed {
-    color: #81d99a;
-}
-
-.kegel-icon:focus-visible {
-    outline: 2px solid #64b5f6;
-    border-radius: 4px;
+    padding: 5px;
+    margin: 2px 0;
+    background: #121212;
 }
     
 </style>
@@ -391,33 +353,77 @@ Workout Tracker
 
 <div class="exercise-trackers">
 
-    <!-- KEGEL TRACKER -->
+    <div class="counter-box">
 
-    <div id="kegelTracker" class="tracker-row">
+        <label for="counterK">K</label>
 
-        <button type="button" class="kegel-icon" aria-label="Kegel 1">K</button>
-        <button type="button" class="kegel-icon" aria-label="Kegel 2">K</button>
-        <button type="button" class="kegel-icon" aria-label="Kegel 3">K</button>
-        <button type="button" class="kegel-icon" aria-label="Kegel 4">K</button>
-        <button type="button" class="kegel-icon" aria-label="Kegel 5">K</button>
-        <button type="button" class="kegel-icon" aria-label="Kegel 6">K</button>
-        <button type="button" class="kegel-icon" aria-label="Kegel 7">K</button>
-        <button type="button" class="kegel-icon" aria-label="Kegel 8">K</button>
+        <button type="button"
+            onclick="changeCounter('counterK', 1)"
+            aria-label="Increase K">
+            ▲
+        </button>
+
+        <input type="number"
+            id="counterK"
+            value="0"
+            min="0"
+            readonly>
+
+        <button type="button"
+            onclick="changeCounter('counterK', -1)"
+            aria-label="Decrease K">
+            ▼
+        </button>
 
     </div>
 
-    <!-- JAW STRETCH TRACKER -->
 
-    <div id="jawTracker" class="tracker-row">
+    <div class="counter-box">
 
-        <button type="button" class="jaw-icon" aria-label="Jaw stretch 1">J</button>
-        <button type="button" class="jaw-icon" aria-label="Jaw stretch 2">J</button>
-        <button type="button" class="jaw-icon" aria-label="Jaw stretch 3">J</button>
-        <button type="button" class="jaw-icon" aria-label="Jaw stretch 4">J</button>
-        <button type="button" class="jaw-icon" aria-label="Jaw stretch 5">J</button>
-        <button type="button" class="jaw-icon" aria-label="Jaw stretch 6">J</button>
-        <button type="button" class="jaw-icon" aria-label="Jaw stretch 7">J</button>
-        <button type="button" class="jaw-icon" aria-label="Jaw stretch 8">J</button>
+        <label for="counterJ">J</label>
+
+        <button type="button"
+            onclick="changeCounter('counterJ', 1)"
+            aria-label="Increase J">
+            ▲
+        </button>
+
+        <input type="number"
+            id="counterJ"
+            value="0"
+            min="0"
+            readonly>
+
+        <button type="button"
+            onclick="changeCounter('counterJ', -1)"
+            aria-label="Decrease J">
+            ▼
+        </button>
+
+    </div>
+
+
+    <div class="counter-box">
+
+        <label for="counterC">C</label>
+
+        <button type="button"
+            onclick="changeCounter('counterC', 1)"
+            aria-label="Increase C">
+            ▲
+        </button>
+
+        <input type="number"
+            id="counterC"
+            value="0"
+            min="0"
+            readonly>
+
+        <button type="button"
+            onclick="changeCounter('counterC', -1)"
+            aria-label="Decrease C">
+            ▼
+        </button>
 
     </div>
 
@@ -744,6 +750,99 @@ async function loadWorkoutLog(){
 
 console.log("Previous workouts:", previousWorkout);
 }
+
+
+/*
+====================================================
+K J C COUNTERS
+====================================================
+*/
+
+const counterIDs = [
+    "counterK",
+    "counterJ",
+    "counterC"
+];
+
+
+// Increase or decrease counter
+function changeCounter(id, amount) {
+
+    const input =
+        document.getElementById(id);
+
+    let value =
+        parseInt(input.value) || 0;
+
+    value += amount;
+
+    // Never allow negative numbers
+    if(value < 0){
+        value = 0;
+    }
+
+    input.value = value;
+
+    saveCounterProgress();
+
+}
+
+
+// Save counters to local storage
+function saveCounterProgress() {
+
+    const progress = {};
+
+    counterIDs.forEach(id => {
+
+        progress[id] =
+            document.getElementById(id).value;
+
+    });
+
+    localStorage.setItem(
+        "counterProgress",
+        JSON.stringify(progress)
+    );
+
+}
+
+
+// Restore counters when page loads
+function loadCounterProgress() {
+
+    const saved =
+        JSON.parse(
+            localStorage.getItem("counterProgress") || "{}"
+        );
+
+    counterIDs.forEach(id => {
+
+        document.getElementById(id).value =
+            saved[id] !== undefined ? saved[id] : 0;
+
+    });
+
+}
+
+
+// Reset all counters
+function resetCounters() {
+
+    counterIDs.forEach(id => {
+
+        document.getElementById(id).value = 0;
+
+    });
+
+    saveCounterProgress();
+
+}
+
+
+// Restore counters
+loadCounterProgress();
+
 
 /*
 ====================================================
@@ -2102,31 +2201,8 @@ function clearWorkout(){
     }
 
 
-    // Reset Kegel tracker to hearts
-    kegelIcons.forEach(icon => {
-
-        icon.classList.remove("completed");
-
-        icon.textContent = "K";
-
-    });
-
-
-    // Reset Jaw tracker to mouth icons
-    jawIcons.forEach(icon => {
-
-        icon.classList.remove("completed");
-
-        icon.textContent = "J";
-
-    });
-
-
-    // Clear saved tracker progress
-    localStorage.removeItem("kegelProgress");
-
-    localStorage.removeItem("jawProgress");
-
+    // Reset K, J and C counters
+    resetCounters();
 
     // Clear saved workout
     localStorage.removeItem("workoutTracker");
@@ -2222,119 +2298,7 @@ document
 
 
 
-/*
-====================================================
-KEGEL AND JAW STRETCH TRACKERS
-====================================================
-*/
 
-// Get both sets of icons
-const kegelIcons =
-    document.querySelectorAll(".kegel-icon");
-
-const jawIcons =
-    document.querySelectorAll(".jaw-icon");
-
-
-// Load saved progress for either tracker
-function loadTrackerProgress(icons, storageKey, originalIcon) {
-
-    const saved =
-        JSON.parse(
-            localStorage.getItem(storageKey) || "[]"
-        );
-
-    icons.forEach((icon, index) => {
-
-        const completed = saved[index] === true;
-
-        icon.classList.toggle("completed", completed);
-
-        icon.textContent =
-            completed ? "✓" : originalIcon;
-
-    });
-
-}
-
-
-// Save progress for either tracker
-function saveTrackerProgress(icons, storageKey) {
-
-    const progress = [];
-
-    icons.forEach(icon => {
-
-        progress.push(
-            icon.classList.contains("completed")
-        );
-
-    });
-
-    localStorage.setItem(
-        storageKey,
-        JSON.stringify(progress)
-    );
-
-}
-
-
-// Set up the Kegel tracker
-kegelIcons.forEach(icon => {
-
-    icon.addEventListener("click", function() {
-
-        this.classList.toggle("completed");
-
-        this.textContent =
-            this.classList.contains("completed")
-                ? "✓"
-                : "K";
-
-        saveTrackerProgress(
-            kegelIcons,
-            "kegelProgress"
-        );
-
-    });
-
-});
-
-
-// Set up the Jaw stretch tracker
-jawIcons.forEach(icon => {
-
-    icon.addEventListener("click", function() {
-
-        this.classList.toggle("completed");
-
-        this.textContent =
-            this.classList.contains("completed")
-                ? "✓"
-                : "J";
-
-        saveTrackerProgress(
-            jawIcons,
-            "jawProgress"
-        );
-
-    });
-
-});
-
-
-// Restore saved progress when page loads
-loadTrackerProgress(
-    kegelIcons,
-    "kegelProgress",
-    "K"
-);
-
-loadTrackerProgress(
-    jawIcons,
-    "jawProgress",
-    "J"
-);
 
 
 /*
