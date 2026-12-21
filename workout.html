@@ -314,6 +314,11 @@ input::placeholder {
     margin: 0;
     background: #121212;
 }
+
+.progression-ready {
+    color: #81d99a;
+    font-weight: bold;
+}
     
 </style>
 
@@ -695,8 +700,6 @@ let currentExercise = null;
 let completed = [];
 
 
-
-
 async function loadWorkoutLog(){
 
     try{
@@ -710,9 +713,12 @@ async function loadWorkoutLog(){
         const csv = await response.text();
 
         const rows = csv.trim().split("\n");
-        rows.shift();   // Remove header row
+        rows.shift();
 
-        rows.forEach(row=>{
+        // Clear existing history
+        previousWorkout = {};
+
+        rows.forEach(row => {
 
             if(!row.trim()){
                 return;
@@ -723,17 +729,44 @@ async function loadWorkoutLog(){
             if(cols.length < 7){
                 return;
             }
-            
-            const exercise = cols[2];
-            
-            previousWorkout[exercise] = {
 
-                date: cols[0].replace(/^"|"$/g, ""),
-                set1: cols[4],
-                set2: cols[5],
-                set3: cols[6]
-            
-            };
+            const exercise = cols[2].trim();
+
+            if(!exercise){
+                return;
+            }
+
+            if(!previousWorkout[exercise]){
+                previousWorkout[exercise] = [];
+            }
+
+            previousWorkout[exercise].push({
+
+                date: cols[0].replace(/^"|"$/g, "").trim(),
+
+                weight: cols[3].trim(),
+
+                set1: cols[4].trim(),
+
+                set2: cols[5].trim(),
+
+                set3: cols[6].trim()
+
+            });
+
+        });
+
+        // Sort each exercise's history:
+        // Most recent workout first
+
+        Object.keys(previousWorkout).forEach(exercise => {
+
+            previousWorkout[exercise].sort((a, b) => {
+
+                return getWorkoutTimestamp(b.date) -
+                       getWorkoutTimestamp(a.date);
+
+            });
 
         });
 
@@ -744,7 +777,131 @@ async function loadWorkoutLog(){
 
     }
 
-console.log("Previous workouts:", previousWorkout);
+    console.log("Workout history:", previousWorkout);
+
+}
+
+/*
+====================================================
+CONVERT WORKOUT DATE TO TIMESTAMP
+====================================================
+*/
+
+function getWorkoutTimestamp(dateString){
+
+    if(!dateString){
+        return 0;
+    }
+
+    const cleaned =
+        dateString.replace(/^[^,]+,\s*/, "");
+
+    const date = new Date(cleaned);
+
+    if(isNaN(date)){
+        return 0;
+    }
+
+    return date.getTime();
+
+}
+
+
+/*
+====================================================
+CHECK THREE MOST RECENT WORKOUTS
+FOR PROGRESSION READINESS
+====================================================
+*/
+
+function isProgressionReady(exerciseName){
+
+    // Only apply progression rule to these categories
+
+    const allowedCategories = [
+        "arms",
+        "legs & core",
+        "alternate"
+    ];
+
+    const exercise =
+        exercises.find(x => x.exercise === exerciseName);
+
+    if(
+        !exercise ||
+        !allowedCategories.includes(
+            exercise.category.trim().toLowerCase()
+        )
+    ){
+        return false;
+    }
+
+    const history =
+        previousWorkout[exerciseName];
+
+    // Need at least three recorded workouts
+
+    if(!history || history.length < 3){
+        return false;
+    }
+
+    // Three most recent workouts
+
+    const recent = history.slice(0, 3);
+
+    // Check every workout for complete information
+
+    for(const workout of recent){
+
+        if(
+            workout.weight === "" ||
+            workout.weight === undefined ||
+            workout.weight === null ||
+
+            workout.set1 === "" ||
+            workout.set2 === "" ||
+            workout.set3 === ""
+        ){
+
+            return false;
+
+        }
+
+        // Ensure repetitions are valid numbers
+
+        if(
+            !Number.isFinite(Number(workout.set1)) ||
+            !Number.isFinite(Number(workout.set2)) ||
+            !Number.isFinite(Number(workout.set3))
+        ){
+
+            return false;
+
+        }
+
+    }
+
+    // Compare weights
+
+    const sameWeight =
+        recent[0].weight === recent[1].weight &&
+        recent[1].weight === recent[2].weight;
+
+    // Compare repetitions in all three sets
+
+    const sameReps =
+
+        recent[0].set1 === recent[1].set1 &&
+        recent[1].set1 === recent[2].set1 &&
+
+        recent[0].set2 === recent[1].set2 &&
+        recent[1].set2 === recent[2].set2 &&
+
+        recent[0].set3 === recent[1].set3 &&
+        recent[1].set3 === recent[2].set3;
+
+    return sameWeight && sameReps;
+
 }
 
 
@@ -1233,8 +1390,34 @@ function displayExercise(){
         previousDateDisplay.classList.add("warning-rest");
     }
     
-    document.getElementById("goalDisplay").textContent =
-        `${currentExercise.set1 || "-"} / ${currentExercise.set2 || "-"} / ${currentExercise.set3 || "-"}`;
+    /*
+    ====================================================
+    DISPLAY NORMAL GOALS OR PROGRESSION WARNING
+    ====================================================
+    */
+    
+    const goalDisplay =
+        document.getElementById("goalDisplay");
+    
+    // Reset styling
+    
+    goalDisplay.classList.remove("progression-ready");
+    
+    // Check progression readiness
+    
+    if(isProgressionReady(currentExercise.exercise)){
+    
+        goalDisplay.textContent = "WT/RP-UP";
+    
+        goalDisplay.classList.add("progression-ready");
+    
+    }
+    else{
+    
+        goalDisplay.textContent =
+            `${currentExercise.set1 || "-"} / ${currentExercise.set2 || "-"} / ${currentExercise.set3 || "-"}`;
+    
+    }
 
     // Always start with empty inputs
     document.getElementById("set1").value = "";
