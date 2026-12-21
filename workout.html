@@ -1358,8 +1358,11 @@ function displayExercise(){
     }
 
     // Get the previous workout for this exercise
+    const history =
+        previousWorkout[currentExercise.exercise] || [];
+    
     const previous =
-        previousWorkout[currentExercise.exercise];
+        history.length > 0 ? history[0] : null;
 
     document.getElementById("exerciseTitle").textContent =
         currentExercise.exercise;
