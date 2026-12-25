@@ -801,31 +801,59 @@ function renderChart(field) {
     const labels = [];
     const values = [];
 
+    // Only display the previous three calendar months
+    
+    const chartEndDate = new Date();
+    
+    chartEndDate.setHours(23, 59, 59, 999);
+    
+    const chartStartDate = new Date(chartEndDate);
+    
+    chartStartDate.setMonth(
+        chartStartDate.getMonth() - 3
+    );
+    
+    chartStartDate.setHours(0, 0, 0, 0);
+    
+    
     fitnessData.forEach(row => {
-
+    
         const date =
             String(row.date || "").trim();
-
+    
         if (date === "") return;
-
+    
+        const parsedDate = new Date(date);
+    
+        if (isNaN(parsedDate.getTime())) return;
+    
+        // Exclude entries outside the three-month period
+    
+        if (
+            parsedDate < chartStartDate ||
+            parsedDate > chartEndDate
+        ) {
+            return;
+        }
+    
         labels.push(formatDate(date));
-
+    
         const value =
             String(row[field] || "").trim();
-
+    
         if (
             value === "" ||
             isNaN(Number(value))
         ) {
-
+    
             values.push(null);
-
+    
         } else {
-
+    
             values.push(Number(value));
-
+    
         }
-
+    
     });
 
     const validValues =
