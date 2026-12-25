@@ -710,16 +710,13 @@ function calculateAverage(field, months = 0) {
    UPDATE AVERAGE DISPLAY
 ==================================================== */
 
-function updateAverageDisplay(field, months, valueId, countId) {
+function updateAverageDisplay(field, months, valueId) {
 
     const result =
         calculateAverage(field, months);
 
     const averageElement =
         document.getElementById(valueId);
-
-    const countElement =
-        document.getElementById(countId);
 
     const period =
         months === 0
@@ -730,20 +727,12 @@ function updateAverageDisplay(field, months, valueId, countId) {
 
         averageElement.textContent = "--";
 
-        countElement.textContent =
-            "No entries recorded in the previous " + period + ".";
-
         return;
 
     }
 
     averageElement.textContent =
         Math.round(result.average).toLocaleString("en-GB");
-
-    countElement.textContent =
-        "Based on " + result.count +
-        " recorded " +
-        (result.count === 1 ? "entry" : "entries");
 
 }
 
@@ -759,8 +748,7 @@ function calculateBothAverages(field) {
     updateAverageDisplay(
         field,
         0,
-        "averageValue",
-        "averageCount"
+        "averageValue"
     );
 
     // Previous 3 calendar months
@@ -768,8 +756,7 @@ function calculateBothAverages(field) {
     updateAverageDisplay(
         field,
         3,
-        "threeMonthValue",
-        "threeMonthCount"
+        "threeMonthValue"
     );
 
 }
