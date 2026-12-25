@@ -140,6 +140,10 @@ select option {
     margin-top: 8px;
 }
 
+.average-value.outside-range {
+    color: #ff5555;
+}
+
 .average-count {
     font-size: 12px;
     color: #aaaaaa;
@@ -718,21 +722,47 @@ function updateAverageDisplay(field, months, valueId) {
     const averageElement =
         document.getElementById(valueId);
 
-    const period =
-        months === 0
-            ? "14 days"
-            : "3 months";
-
     if (result.count === 0) {
 
         averageElement.textContent = "--";
+
+        averageElement.classList.remove("outside-range");
 
         return;
 
     }
 
+    const average = result.average;
+
     averageElement.textContent =
-        Math.round(result.average).toLocaleString("en-GB");
+        Math.round(average).toLocaleString("en-GB");
+
+    // Check whether this field has an optimal range
+
+    const range = TARGET_RANGES[field];
+
+    if (range) {
+
+        if (
+            average < range.min ||
+            average > range.max
+        ) {
+
+            averageElement.classList.add("outside-range");
+
+        } else {
+
+            averageElement.classList.remove("outside-range");
+
+        }
+
+    } else {
+
+        // No defined optimal range: retain green
+
+        averageElement.classList.remove("outside-range");
+
+    }
 
 }
 
