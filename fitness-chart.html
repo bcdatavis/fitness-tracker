@@ -1,8 +1,10 @@
-<!DOCTYPE html> <html lang="en">
+<!DOCTYPE html>
+<html lang="en">
 
 <head>
 
-<meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <link rel="icon" href="img/favicon.png" type="image/png">
 
@@ -11,7 +13,6 @@
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
 <style>
-
 
 * {
     box-sizing: border-box;
@@ -108,9 +109,18 @@ select option {
     color: #bbbbbb;
 }
 
-.average-card {
+/* AVERAGE CARDS */
+
+.average-container {
+    display: flex;
+    gap: 10px;
     margin-top: 15px;
-    padding: 15px;
+}
+
+.average-card {
+    flex: 1;
+    min-width: 0;
+    padding: 12px 8px;
     background: #202c38;
     border: 1px solid #354d63;
     border-radius: 8px;
@@ -136,44 +146,89 @@ select option {
     margin-top: 5px;
 }
 
-    
+/* MOBILE */
+
+@media screen and (max-width: 480px) {
+
+    .average-container {
+        gap: 8px;
+    }
+
+    .average-card {
+        padding: 10px 5px;
+    }
+
+    .average-title {
+        font-size: 12px;
+    }
+
+    .average-value {
+        font-size: 24px;
+    }
+
+    .average-count {
+        font-size: 10px;
+    }
+
+}
+
 </style>
 
 </head>
 
 <body>
 
-<h1> Fitness Charts </h1>
+<h1>Fitness Charts</h1>
 
 <div class="control-card">
 
-<label for="fieldSelect"> Select Data to Graph </label>
+<label for="fieldSelect">Select Data to Graph</label>
 
 <select id="fieldSelect" disabled>
-
-<option value=""> Loading... </option>
-
+    <option value="">Loading...</option>
 </select>
 
-<div id="averageDisplay" class="average-card">
+<!-- SIDE-BY-SIDE AVERAGES -->
 
-    <div class="average-title">
-        Average – Previous 14 Days
+<div class="average-container">
+
+    <div id="averageDisplay" class="average-card">
+
+        <div class="average-title">
+            Average – Previous 14 Days
+        </div>
+
+        <div id="averageValue" class="average-value">
+            --
+        </div>
+
+        <div id="averageCount" class="average-count">
+            Waiting for data...
+        </div>
+
     </div>
 
-    <div id="averageValue" class="average-value">
-        --
-    </div>
+    <div id="threeMonthDisplay" class="average-card">
 
-    <div id="averageCount" class="average-count">
-        Waiting for data...
+        <div class="average-title">
+            Average – Previous 3 Months
+        </div>
+
+        <div id="threeMonthValue" class="average-value">
+            --
+        </div>
+
+        <div id="threeMonthCount" class="average-count">
+            Waiting for data...
+        </div>
+
     </div>
 
 </div>
 
-<div id="statusMessage" class="status"
-
-Starting... </div>
+<div id="statusMessage" class="status">
+    Starting...
+</div>
 
 </div>
 
@@ -197,9 +252,12 @@ Choose a field above to change the graph.
 
 <script>
 
-/* ==================================================== CONFIGURATION ==================================================== */
+/* ====================================================
+   CONFIGURATION
+==================================================== */
 
-const FITNESSLOGURL = "https://raw.githubusercontent.com/bcdatavis/fitness-tracker/main/log/fitness-log.csv";
+const FITNESSLOGURL =
+"https://raw.githubusercontent.com/bcdatavis/fitness-tracker/main/log/fitness-log.csv";
 
 const TARGET_RANGES = {
 
@@ -248,14 +306,7 @@ const targetRangePlugin = {
         const range =
             TARGET_RANGES[field];
 
-        /*
-        No target range for this field.
-        */
-
-        if(!range){
-            return;
-        }
-
+        if (!range) return;
 
         const {
             ctx,
@@ -263,51 +314,25 @@ const targetRangePlugin = {
             scales
         } = chart;
 
-
-        const y =
-            scales.y;
-
+        const y = scales.y;
 
         const top =
-            y.getPixelForValue(
-                range.max
-            );
-
+            y.getPixelForValue(range.max);
 
         const bottom =
-            y.getPixelForValue(
-                range.min
-            );
-
+            y.getPixelForValue(range.min);
 
         ctx.save();
-
-
-        /*
-        Green target area.
-        */
 
         ctx.fillStyle =
             "rgba(76, 175, 80, 0.18)";
 
-
         ctx.fillRect(
-
             chartArea.left,
-
             top,
-
-            chartArea.right -
-                chartArea.left,
-
+            chartArea.right - chartArea.left,
             bottom - top
-
         );
-
-
-        /*
-        Top target boundary.
-        */
 
         ctx.strokeStyle =
             "rgba(76, 175, 80, 0.8)";
@@ -316,386 +341,338 @@ const targetRangePlugin = {
 
         ctx.setLineDash([6,6]);
 
-
         ctx.beginPath();
 
-        ctx.moveTo(
-            chartArea.left,
-            top
-        );
-
-        ctx.lineTo(
-            chartArea.right,
-            top
-        );
+        ctx.moveTo(chartArea.left, top);
+        ctx.lineTo(chartArea.right, top);
 
         ctx.stroke();
 
-
-        /*
-        Bottom target boundary.
-        */
-
         ctx.beginPath();
 
-        ctx.moveTo(
-            chartArea.left,
-            bottom
-        );
-
-        ctx.lineTo(
-            chartArea.right,
-            bottom
-        );
+        ctx.moveTo(chartArea.left, bottom);
+        ctx.lineTo(chartArea.right, bottom);
 
         ctx.stroke();
-
 
         ctx.restore();
 
     }
 
 };
-    
-/* ==================================================== GLOBALS ==================================================== */
+
+
+/* ====================================================
+   GLOBALS
+==================================================== */
 
 let fitnessData = [];
 
 let fitnessChart = null;
 
-/* ==================================================== STATUS ==================================================== */
 
-function setStatus( message, type = "" ){
-
-const element = document.getElementById( "statusMessage" );
-
-element.textContent = message;
-
-element.className = "status " + type;
-
-}
-
-/* ==================================================== CSV PARSER ====================================================
-
-This parser understands:
-
-commas
-quoted values
-commas inside quoted values
-blank fields
+/* ====================================================
+   STATUS
 ==================================================== */
 
-function parseCSV(text){
+function setStatus(message, type = "") {
 
-const rows = [];
+    const element =
+        document.getElementById("statusMessage");
 
-let row = [];
+    element.textContent = message;
 
-let value = "";
-
-let quoted = false;
-
-for( let i = 0; i < text.length; i++ ){
-
-const c = text[i];
-
-/* Quotation mark */
-
-if(c === '"'){
-
-/* Two quotes inside a quoted field mean one quote. */
-
-if( quoted && text[i + 1] === '"' ){
-
-value += '"';
-
-i++;
-
-} else{
-
-quoted = !quoted;
-
-}
-
-continue;
-
-}
-
-/* Comma separates fields. */
-
-if( c === "," && !quoted ){
-
-row.push(value);
-
-value = "";
-
-continue;
-
-}
-
-/* Newline separates rows. */
-
-if( (c === "\n" || c === "\r") && !quoted ){
-
-if( c === "\r" && text[i + 1] === "\n" ){
-
-i++;
-
-}
-
-row.push(value);
-
-value = "";
-
-if( row.some( item => item.trim() !== "" ) ){
-
-rows.push(row);
-
-}
-
-row = [];
-
-continue;
-
-}
-
-value += c;
-
-}
-
-/* Final row. */
-
-if( value !== "" || row.length > 0 ){
-
-row.push(value);
-
-if( row.some( item => item.trim() !== "" ) ){
-
-rows.push(row);
-
-}
-
-}
-
-return rows;
-
-}
-
-/* ==================================================== FORMAT FIELD NAME ==================================================== */
-
-function formatFieldName( field ){
-
-return field .replace(/[_-]/g," ") .replace( /\b\w/g, character => character.toUpperCase() );
-
-}
-
-/* ==================================================== FORMAT DATE ==================================================== */
-
-function formatDate( value ){
-
-const date = new Date(value);
-
-if( isNaN( date.getTime() ) ){
-
-return value;
-
-}
-
-return new Intl.DateTimeFormat( "en-GB", { day:"2-digit", month:"2-digit", year:"numeric" } ).format(date);
-
-}
-
-/* ==================================================== LOAD DATA ==================================================== */
-
-async function loadData(){
-
-try{
-
-/*
-
-CONNECT
-
-*/
-
-setStatus( "Connecting to GitHub..." );
-
-/*
-
-DOWNLOAD
-
-*/
-
-const response = await fetch( FITNESSLOGURL, { cache:"no-store" } );
-
-if(!response.ok){
-
-throw new Error( "GitHub returned HTTP " + response.status );
-
-}
-
-/*
-
-READ CSV
-
-*/
-
-setStatus( "Reading fitness log..." );
-
-const csv = await response.text();
-
-/*
-
-PARSE
-
-*/
-
-const rows = parseCSV(csv);
-
-if(rows.length < 2){
-
-throw new Error( "No data rows were found." );
-
-}
-
-/* First row contains headers. */
-
-const headers = rows[0].map( header => header.trim() );
-
-/* Convert each CSV row into an object. */
-
-fitnessData = [];
-
-for( let i = 1; i < rows.length; i++ ){
-
-const object = {};
-
-headers.forEach( (header,index) => {
-
-object[header] = rows[i][index] ?? "";
-
-} );
-
-fitnessData.push( object );
-
-}
-
-/*
-
-FIND NUMERIC FIELDS
-
-*/
-
-setStatus( "Finding available fields..." );
-
-const numericFields = [];
-
-headers.forEach( field => {
-
-/* Skip fields that we know are not graphable numeric fields. */
-
-if( field === "user" || field === "date" || field === "exercise" || field === "notes" ){
-
-return;
-
-}
-
-/* Find at least one number. */
-
-for( let i = 0; i < fitnessData.length; i++ ){
-
-const value = String( fitnessData[i][field] ).trim();
-
-if( value !== "" && !isNaN( Number(value) ) ){
-
-numericFields.push( field );
-
-break;
-
-}
-
-}
-
-} );
-
-/* Make sure we found something. */
-
-if( numericFields.length === 0 ){
-
-throw new Error( "No numeric fields were found." );
-
-}
-
-/*
-
-POPULATE DROPDOWN
-
-*/
-
-const select = document.getElementById( "fieldSelect" );
-
-select.innerHTML = "";
-
-numericFields.forEach( field => {
-
-const option = document.createElement( "option" );
-
-option.value = field;
-
-option.textContent = formatFieldName( field );
-
-select.appendChild( option );
-
-} );
-
-select.disabled = false;
-
-/*
-
-DRAW FIRST CHART
-
-*/
-
-renderChart( numericFields[0] );
-
-/*
-
-SUCCESS
-
-*/
-
-setStatus( fitnessData.length + " entries loaded.", "success" );
-
-} catch(error){
-
-console.error( "Fitness Tracker:", error );
-
-setStatus( "Error: " + error.message, "error" );
-
-}
+    element.className = "status " + type;
 
 }
 
 
 /* ====================================================
-   CALCULATE PREVIOUS 14 DAY AVERAGE
+   CSV PARSER
 ==================================================== */
 
-function calculateAverage(field){
+function parseCSV(text) {
+
+    const rows = [];
+
+    let row = [];
+    let value = "";
+    let quoted = false;
+
+    for (let i = 0; i < text.length; i++) {
+
+        const c = text[i];
+
+        if (c === '"') {
+
+            if (quoted && text[i + 1] === '"') {
+
+                value += '"';
+                i++;
+
+            } else {
+
+                quoted = !quoted;
+
+            }
+
+            continue;
+
+        }
+
+        if (c === "," && !quoted) {
+
+            row.push(value);
+            value = "";
+
+            continue;
+
+        }
+
+        if ((c === "\n" || c === "\r") && !quoted) {
+
+            if (c === "\r" && text[i + 1] === "\n") {
+                i++;
+            }
+
+            row.push(value);
+            value = "";
+
+            if (row.some(item => item.trim() !== "")) {
+                rows.push(row);
+            }
+
+            row = [];
+
+            continue;
+
+        }
+
+        value += c;
+
+    }
+
+    if (value !== "" || row.length > 0) {
+
+        row.push(value);
+
+        if (row.some(item => item.trim() !== "")) {
+            rows.push(row);
+        }
+
+    }
+
+    return rows;
+
+}
+
+
+/* ====================================================
+   FORMAT FIELD NAME
+==================================================== */
+
+function formatFieldName(field) {
+
+    return field
+        .replace(/[_-]/g, " ")
+        .replace(/\b\w/g, character => character.toUpperCase());
+
+}
+
+
+/* ====================================================
+   FORMAT DATE
+==================================================== */
+
+function formatDate(value) {
+
+    const date = new Date(value);
+
+    if (isNaN(date.getTime())) {
+        return value;
+    }
+
+    return new Intl.DateTimeFormat(
+        "en-GB",
+        {
+            day: "2-digit",
+            month: "2-digit",
+            year: "numeric"
+        }
+    ).format(date);
+
+}
+
+
+/* ====================================================
+   LOAD DATA
+==================================================== */
+
+async function loadData() {
+
+    try {
+
+        setStatus("Connecting to GitHub...");
+
+        const response = await fetch(
+            FITNESSLOGURL,
+            { cache: "no-store" }
+        );
+
+        if (!response.ok) {
+
+            throw new Error(
+                "GitHub returned HTTP " + response.status
+            );
+
+        }
+
+        setStatus("Reading fitness log...");
+
+        const csv = await response.text();
+
+        const rows = parseCSV(csv);
+
+        if (rows.length < 2) {
+
+            throw new Error("No data rows were found.");
+
+        }
+
+        const headers =
+            rows[0].map(header => header.trim());
+
+        fitnessData = [];
+
+        for (let i = 1; i < rows.length; i++) {
+
+            const object = {};
+
+            headers.forEach((header, index) => {
+
+                object[header] = rows[i][index] ?? "";
+
+            });
+
+            fitnessData.push(object);
+
+        }
+
+        setStatus("Finding available fields...");
+
+        const numericFields = [];
+
+        headers.forEach(field => {
+
+            if (
+                field === "user" ||
+                field === "date" ||
+                field === "exercise" ||
+                field === "notes"
+            ) {
+                return;
+            }
+
+            for (let i = 0; i < fitnessData.length; i++) {
+
+                const value =
+                    String(fitnessData[i][field]).trim();
+
+                if (
+                    value !== "" &&
+                    !isNaN(Number(value))
+                ) {
+
+                    numericFields.push(field);
+                    break;
+
+                }
+
+            }
+
+        });
+
+        if (numericFields.length === 0) {
+
+            throw new Error("No numeric fields were found.");
+
+        }
+
+        const select =
+            document.getElementById("fieldSelect");
+
+        select.innerHTML = "";
+
+        numericFields.forEach(field => {
+
+            const option =
+                document.createElement("option");
+
+            option.value = field;
+
+            option.textContent =
+                formatFieldName(field);
+
+            select.appendChild(option);
+
+        });
+
+        select.disabled = false;
+
+        renderChart(numericFields[0]);
+
+        setStatus(
+            fitnessData.length + " entries loaded.",
+            "success"
+        );
+
+    } catch(error) {
+
+        console.error("Fitness Tracker:", error);
+
+        setStatus(
+            "Error: " + error.message,
+            "error"
+        );
+
+    }
+
+}
+
+
+/* ====================================================
+   CALCULATE AVERAGE FOR A DATE RANGE
+==================================================== */
+
+function calculateAverage(field, months = 0) {
 
     const today = new Date();
 
-    today.setHours(23,59,59,999);
+    today.setHours(23, 59, 59, 999);
 
     const startDate = new Date(today);
 
-    startDate.setDate(
-        startDate.getDate() - 13
-    );
+    if (months === 0) {
 
-    startDate.setHours(0,0,0,0);
+        // Previous 14 calendar days
+
+        startDate.setDate(
+            startDate.getDate() - 13
+        );
+
+    } else {
+
+        // Previous 3 calendar months
+
+        startDate.setMonth(
+            startDate.getMonth() - months
+        );
+
+    }
+
+    startDate.setHours(0, 0, 0, 0);
 
     let total = 0;
-
     let count = 0;
 
     fitnessData.forEach(row => {
@@ -703,35 +680,26 @@ function calculateAverage(field){
         const dateValue =
             String(row.date || "").trim();
 
-        if(dateValue === ""){
-            return;
-        }
+        if (dateValue === "") return;
 
         const date = new Date(dateValue);
 
-        if(isNaN(date.getTime())){
-            return;
-        }
+        if (isNaN(date.getTime())) return;
 
-        /*
-        Only include entries within
-        the previous 14 calendar days.
-        */
-
-        if(
+        if (
             date < startDate ||
             date > today
-        ){
+        ) {
             return;
         }
 
         const value =
             String(row[field] || "").trim();
 
-        if(
+        if (
             value === "" ||
             isNaN(Number(value))
-        ){
+        ) {
             return;
         }
 
@@ -741,122 +709,135 @@ function calculateAverage(field){
 
     });
 
-    /*
-    Update display.
-    */
+    return {
+        average: count > 0 ? total / count : null,
+        count: count
+    };
+
+}
+
+
+/* ====================================================
+   UPDATE AVERAGE DISPLAY
+==================================================== */
+
+function updateAverageDisplay(field, months, valueId, countId) {
+
+    const result =
+        calculateAverage(field, months);
 
     const averageElement =
-        document.getElementById("averageValue");
+        document.getElementById(valueId);
 
     const countElement =
-        document.getElementById("averageCount");
+        document.getElementById(countId);
 
-    if(count === 0){
+    const period =
+        months === 0
+            ? "14 days"
+            : "3 months";
+
+    if (result.count === 0) {
 
         averageElement.textContent = "--";
 
         countElement.textContent =
-            "No entries recorded in the previous 14 days.";
+            "No entries recorded in the previous " + period + ".";
 
         return;
 
     }
 
-    const average = total / count;
-
     averageElement.textContent =
-        Math.round(average).toLocaleString("en-GB");
+        Math.round(result.average).toLocaleString("en-GB");
 
     countElement.textContent =
-        "Based on " + count +
+        "Based on " + result.count +
         " recorded " +
-        (count === 1 ? "entry" : "entries");
+        (result.count === 1 ? "entry" : "entries");
 
 }
-    
-/* ==================================================== DRAW CHART ==================================================== */
 
-function renderChart(field){
 
-    calculateAverage(field);
-    
+/* ====================================================
+   UPDATE BOTH AVERAGES
+==================================================== */
+
+function calculateBothAverages(field) {
+
+    // Previous 14 days
+
+    updateAverageDisplay(
+        field,
+        0,
+        "averageValue",
+        "averageCount"
+    );
+
+    // Previous 3 calendar months
+
+    updateAverageDisplay(
+        field,
+        3,
+        "threeMonthValue",
+        "threeMonthCount"
+    );
+
+}
+
+
+/* ====================================================
+   DRAW CHART
+==================================================== */
+
+function renderChart(field) {
+
+    calculateBothAverages(field);
+
     const canvas =
         document.getElementById("fitnessChart");
 
-    /*
-    Destroy previous chart.
-    */
-
-    if(fitnessChart){
-
+    if (fitnessChart) {
         fitnessChart.destroy();
-
     }
-
-
-    /*
-    Create arrays.
-    */
 
     const labels = [];
     const values = [];
-
 
     fitnessData.forEach(row => {
 
         const date =
             String(row.date || "").trim();
 
+        if (date === "") return;
 
-        if(date === ""){
-            return;
-        }
-
-
-        labels.push(
-            formatDate(date)
-        );
-
+        labels.push(formatDate(date));
 
         const value =
             String(row[field] || "").trim();
 
-
-        if(
+        if (
             value === "" ||
             isNaN(Number(value))
-        ){
+        ) {
 
             values.push(null);
 
-        }
-        else{
+        } else {
 
-            values.push(
-                Number(value)
-            );
+            values.push(Number(value));
 
         }
 
     });
 
-
-    /*
-    Find the actual minimum and maximum
-    values in the selected field.
-    */
-
     const validValues =
-        values.filter(
-            value => value !== null
-        );
-
+        values.filter(value => value !== null);
 
     let yMin = undefined;
     let yMax = undefined;
 
-
-    if(validValues.length > 0){
+    if (validValues.length > 0) {
 
         const dataMin =
             Math.min(...validValues);
@@ -867,25 +848,9 @@ function renderChart(field){
         const range =
             dataMax - dataMin;
 
-
-        /*
-        Add approximately 50% of the
-        data range as padding above and
-        below the data.
-
-        This makes the graph visually
-        flatter and easier to read.
-        */
-
         let padding;
 
-
-        if(range === 0){
-
-            /*
-            If all values are identical,
-            create a reasonable range.
-            */
+        if (range === 0) {
 
             padding =
                 Math.max(
@@ -893,192 +858,176 @@ function renderChart(field){
                     1
                 );
 
-        }
-        else{
+        } else {
 
-            padding =
-                range * 0.50;
+            padding = range * 0.50;
 
         }
 
+        yMin = dataMin - padding;
 
-        yMin =
-            dataMin - padding;
+        yMax = dataMax + padding;
 
-        yMax =
-            dataMax + padding;
+        if (dataMin >= 0) {
 
-
-        /*
-        Don't allow a negative minimum for
-        quantities that naturally cannot be
-        negative.
-        */
-
-        if(dataMin >= 0){
-
-            yMin =
-                Math.max(
-                    0,
-                    yMin
-                );
+            yMin = Math.max(0, yMin);
 
         }
 
     }
 
+    fitnessChart = new Chart(
+        canvas,
+        {
 
-    /*
-    Create chart.
-    */
+            type: "line",
 
-    fitnessChart =
-        new Chart(
-            canvas,
-            {
+            data: {
 
-                type:"line",
+                labels: labels,
 
-                data:{
+                datasets: [{
 
-                    labels:labels,
+                    label: formatFieldName(field),
 
-                    datasets:[{
+                    data: values,
 
-                        label:
-                            formatFieldName(field),
+                    borderColor: "rgb(54,162,235)",
 
-                        data:values,
+                    backgroundColor: "rgba(54,162,235,0.15)",
 
-                        borderColor:
-                            "rgb(54,162,235)",
+                    borderWidth: 2,
 
-                        backgroundColor:
-                            "rgba(54,162,235,0.15)",
+                    pointRadius: 4,
 
-                        borderWidth:2,
+                    pointHoverRadius: 6,
 
-                        pointRadius:4,
+                    tension: 0.15,
 
-                        pointHoverRadius:6,
+                    fill: false,
 
-                        tension:0.15,
+                    spanGaps: true
 
-                        fill:false,
+                }]
 
-                        spanGaps:true
+            },
 
-                    }]
+            options: {
+
+                color: "#eeeeee",
+
+                targetField: field,
+
+                responsive: true,
+
+                maintainAspectRatio: false,
+
+                interaction: {
+
+                    mode: "index",
+
+                    intersect: false
 
                 },
 
-                options:{
+                plugins: {
 
-					color: "#eeeeee",
-                    targetField:field,
-                    responsive:true,
+                    legend: {
 
-                    maintainAspectRatio:false,
+                        display: true,
 
-                    interaction:{
+                        labels: {
+                            color: "#eeeeee"
+                        }
 
-                        mode:"index",
+                    }
 
-                        intersect:false
+                },
+
+                scales: {
+
+                    y: {
+
+                        min: yMin,
+
+                        max: yMax,
+
+                        title: {
+
+                            display: true,
+
+                            text: formatFieldName(field),
+
+                            color: "#cccccc"
+
+                        },
+
+                        ticks: {
+                            color: "#bbbbbb"
+                        },
+
+                        grid: {
+                            color: "rgba(255,255,255,0.10)"
+                        }
 
                     },
 
-                    plugins:{
+                    x: {
 
-						legend:{
+                        title: {
 
-							display:true,
+                            display: true,
 
-							labels:{
-								color:"#eeeeee"
-							}
+                            text: "Date",
 
-						}
+                            color: "#cccccc"
 
-					},
+                        },
 
-                    scales:{
+                        ticks: {
+                            color: "#bbbbbb"
+                        },
 
-						y:{
+                        grid: {
+                            color: "rgba(255,255,255,0.06)"
+                        }
 
-							min:yMin,
+                    }
 
-							max:yMax,
+                }
 
-							title:{
+            },
 
-								display:true,
+            plugins: [
+                targetRangePlugin
+            ]
 
-								text:formatFieldName(field),
-
-								color:"#cccccc"
-
-							},
-
-							ticks:{
-								color:"#bbbbbb"
-							},
-
-							grid:{
-								color:"rgba(255,255,255,0.10)"
-							}
-
-						},
-
-						x:{
-
-							title:{
-
-								display:true,
-
-								text:"Date",
-
-								color:"#cccccc"
-
-							},
-
-							ticks:{
-								color:"#bbbbbb"
-							},
-
-							grid:{
-								color:"rgba(255,255,255,0.06)"
-							}
-
-						}
-
-					}
-
-                },
-
-                plugins:[
-                    targetRangePlugin
-                ]
-
-            }
-        );
+        }
+    );
 
 }
 
-/* ==================================================== DROPDOWN CHANGE ==================================================== */
 
-document .getElementById( "fieldSelect" ) .addEventListener( "change", function(){
+/* ====================================================
+   DROPDOWN CHANGE
+==================================================== */
 
-renderChart( this.value );
+document
+    .getElementById("fieldSelect")
+    .addEventListener("change", function() {
 
-} );
+        renderChart(this.value);
 
-/* ==================================================== START ==================================================== */
+    });
+
+
+/* ====================================================
+   START
+==================================================== */
 
 loadData();
 
 </script>
 
 </body>
-
 </html>
