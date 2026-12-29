@@ -428,6 +428,30 @@ Workout Tracker
 
     </div>
 
+    <div class="counter-box">
+
+        <label for="counterF">F</label>
+
+        <button type="button"
+            onclick="changeCounter('counterF', 1)"
+            aria-label="Increase F">
+            ▲
+        </button>
+
+        <input type="number"
+            id="counterF"
+            value="0"
+            min="0"
+            readonly>
+
+        <button type="button"
+            onclick="changeCounter('counterF', -1)"
+            aria-label="Decrease F">
+            ▼
+        </button>
+
+    </div>
+
 </div>
 
 
@@ -914,7 +938,8 @@ K J C COUNTERS
 const counterIDs = [
     "counterK",
     "counterJ",
-    "counterC"
+    "counterC",
+    "counterF"
 ];
 
 
@@ -2383,7 +2408,7 @@ function clearWorkout(){
     }
 
 
-    // Reset K, J and C counters
+    // Reset K, J, C and F counters
     resetCounters();
 
     // Clear saved workout
